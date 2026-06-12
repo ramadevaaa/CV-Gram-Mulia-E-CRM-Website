@@ -1,0 +1,874 @@
+LAPORAN ANALISIS JURNAL 
+PERANCANGAN SISTEM E-CRM BERBASIS WEBSITE 
+PADA CV GRIYA ALAM MULIA 
+Disusun Oleh: 
+Kadek Egy Putra Sena    
+Made Rama Devananda    
+Dewa Bagus Pradnyana Cahyadi Putra  
+(2405551004) 
+(2405551045) 
+(2405551109) 
+PROGRAM STUDI TEKNOLOGI INFORMASI 
+FAKULTAS TEKNIK 
+UNIVERSITAS UDAYANA 
+2026 
+ 
+ DAFTAR ISI 
+ 
+ 
+ BAB I PENDAHULUAN .................................................................................... 4 
+1.1 Latar Belakang ........................................................................................... 4 
+1.2 Rumusan Masalah ...................................................................................... 4 
+1.3 Tujuan ........................................................................................................ 5 
+1.4 Mengapa Solusi E-CRM Diusulkan .......................................................... 5 
+ BAB II LANDASAN TEORI / IDENTITAS JURNAL .................................... 6 
+2.1 Identitas Jurnal ........................................................................................... 6 
+2.2 Profil Perusahaan ....................................................................................... 6 
+2.3 Konsep E-CRM ......................................................................................... 6 
+2.3.1 Framework of Dynamic CRM ............................................................ 6 
+2.3.2 Acquisition, Retention, dan Expansion .............................................. 7 
+2.4 Metode Waterfall ....................................................................................... 8 
+2.4.1 Requirment Analysis ........................................................................... 9 
+2.4.2 Design ................................................................................................. 9 
+2.4.3 Implementation ................................................................................... 9 
+2.4.4 Testing................................................................................................. 9 
+2.4.5 Maintence ........................................................................................... 9 
+2.5 Blackbox Testing ..................................................................................... 10 
+ BAB III ANALISIS SISTEM DAN PROSES BISNIS ................................... 11 
+3.1 Masalah Utama yang Teridentifikasi ....................................................... 11 
+3.2 Justifikasi Modul E-CRM ........................................................................ 11 
+3.3 Proses Bisnis Saat ini ............................................................................... 12 
+3.4 Kelemahan Proses Bisnis ......................................................................... 16 
+3.5 Business Process Reengineering (BPR) .................................................. 16 
+ BAB IV PERANCANGAN DAN IMPLEMENTASI SISTEM ..................... 18 
+4.1 Proses Bisnis Baru Setelah BPR .............................................................. 18 
+4.2 Metedologi Penelitian .............................................................................. 22 
+4.2.1 Framework of Dynamic CRM .......................................................... 22 
+4.2.2 Metode Waterfall .............................................................................. 22 
+4.3 Arsitektur Data (DFD dan ERD) ............................................................. 22 
+4.4 Stack Teknologi ....................................................................................... 23 
+ BAB V HASIL DAN PEMBAHASAN ............................................................. 24 
+ 
+5.1 Hasil Pengujian Sistem ............................................................................ 24 
+5.2 Analisis Kritis dan Research Gap ............................................................ 24 
+ BAB IV PENUTUP ............................................................................................ 27 
+6.1 Kesimpulan .............................................................................................. 27 
+6.1.1 Konteks Masalah .............................................................................. 27 
+6.1.2 Solusi yang Diterapkan ..................................................................... 27 
+6.1.3 Hasil Implementasi ........................................................................... 27 
+6.1.4 Rekomendasi Pengembangan Lanjutan ............................................ 27 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+BAB I 
+PENDAHULUAN 
+1.1 
+Latar Belakang  
+Di era Revolusi Industri 4.0, transformasi digital menjadi instrumen krusial bagi 
+keberlangsungan bisnis, tidak terkecuali bagi sektor manufaktur Business-to-Business (B2B) 
+tradisional. Salah satu representasi nyata dari tantangan ini terlihat pada CV Griya Alam Mulia, 
+sebuah perusahaan manufaktur yang bergerak di bidang pembentukan logam (metal forming) 
+dan penyedia suku cadang komponen kendaraan di Cileungsi, Bogor. Saat ini, CV Griya Alam 
+Mulia berada dalam posisi bisnis yang sangat rentan akibat fenomena single customer 
+dependence, di mana operasional perusahaan hampir sepenuhnya bergantung pada satu 
+pelanggan tetap yang memberikan Purchase Order (PO) secara konsisten setiap bulan. Jika 
+pelanggan tunggal tersebut berhenti melakukan pemesanan, keberlangsungan hidup 
+perusahaan akan langsung terancam. 
+Kerentanan ini diperparah oleh manajemen operasional dan komunikasi yang masih 
+bersifat manual. Perusahaan belum memiliki website resmi sebagai media informasi dan 
+promosi digital untuk menjaring segmen pasar atau klien baru. Selain itu, pengelolaan 
+hubungan pelanggan dan penanganan keluhan (feedback) masih mengandalkan media 
+konvensional seperti WhatsApp, email, dan fax dengan kapasitas staf operator yang sangat 
+terbatas. Akibatnya, data komunikasi tersebar, riwayat interaksi pelanggan sulit dilacak, dan 
+penanganan masalah menjadi tidak skalabel. Untuk mengatasi kelemahan struktural tersebut, 
+diperlukan sebuah Business Process Reengineering (BPR) dengan mengimplementasikan 
+sistem Electronic Customer Relationship Management (E-CRM) berbasis website. Melalui 
+pendekatan Framework of Dynamic CRM, hubungan dengan pelanggan dapat dikelola secara 
+digital dan terpusat melalui tiga fase strategis: Acquisition (akuisisi klien baru), Retention 
+(mempertahankan loyalitas klien lama), dan Expansion (memperluas hubungan bisnis dan 
+transaksi). Integrasi teknologi ini diharapkan mampu memperluas jangkauan pasar, 
+mendokumentasikan rekam jejak transaksi dan keluhan secara sistematis, serta memitigasi 
+risiko ketergantungan ekstrem pada satu pelanggan demi menjaga stabilitas bisnis jangka 
+panjang. 
+1.2 
+Rumusan Masalah 
+Berdasarkan kondisi riil dan analisis kelemahan proses bisnis pada CV Griya Alam 
+Mulia, maka rumusan masalah dalam laporan ini adalah: 
+1. Bagaimana kerentanan keberlangsungan bisnis CV Griya Alam Mulia akibat 
+ketergantungan ekstrem pada satu pelanggan tetap (single customer dependence) 
+? 
+2. Mengapa sistem pengelolaan hubungan, keluhan (feedback), dan komunikasi 
+pelanggan yang berjalan saat ini belum optimal dan tidak terstruktur ? 
+3. Bagaimana rancangan solusi sistem E-CRM berbasis website menggunakan 
+Framework of Dynamic CRM dan metode Waterfall untuk memperbaiki 
+manajemen pelanggan dan memperluas akuisisi pasar baru pada CV Griya Alam 
+Mulia ? 
+1.3 
+1.4 
+Tujuan 
+Tujuan dari penulisan laporan analisis ini adalah: 
+1. Menganalisis dampak risiko operasional dan finansial dari ketergantungan CV 
+Griya Alam Mulia terhadap satu pelanggan utama . 
+2. Mengidentifikasi titik lemah (pain points) pada proses bisnis konvensional dalam 
+penanganan feedback dan ketiadaan media promosi digital perusahaan . 
+3. Menjustifikasi perancangan dan implementasi fitur-fitur sistem E-CRM berbasis 
+website (seperti Homepage, Login/Daftar, News & Article, Profile, dan Customer 
+Services) yang telah divalidasi melalui Blackbox Testing untuk membangun 
+hubungan pelanggan yang terstruktur dan responsif . 
+Mengapa Solusi E-CRM Diusulkan 
+Solusi Electronic Customer Relationship Management (E-CRM) berbasis website 
+dipilih karena perusahaan belum memiliki website resmi dan sistem penanganan feedback 
+pelanggan masih mengandalkan WhatsApp dan email dengan staf operator yang sangat 
+terbatas. Penerapan E-CRM secara spesifik memungkinkan perusahaan untuk: 
+1. Memanfaatkan internet sebagai kanal komunikasi multi-arah dengan pelanggan 
+2. Membangun profil dan riwayat pelanggan secara sistematis 
+3. Melacak dan mengelola masalah pelanggan (complaint management) 
+4. Menarik pelanggan baru melalui media digital yang sebelumnya tidak dimiliki 
+5. Menjaga komitmen hubungan jangka panjang (relationship commitment) 
+BAB II 
+IDENTITAS JURNAL 
+2.1 
+Identitas Jurnal 
+Berikut adalah identitas lengkap jurnal yang dianalisis, diverifikasi langsung terhadap 
+dokumen asli: 
+Judul 
+Penulis 
+Jurnal 
+Volume / Tahun 
+Perancangan 
+Sistem 
+Electronic 
+Customer 
+Relationship Management Berbasis Website Pada CV 
+Griya Alam Mulia 
+Daffa Ahmad Elangga, Deny Wibisono 
+Jurnal Optimasi Teknik Industri (JOTI) 
+Vol. 6, No. 1, Maret 2024, Hal. 23–29 
+ISSN 
+Print: 2656-3789 | Online: 2657-0181 
+DOI 
+10.30998/joti.v6i1.20157 
+Institusi 
+Universitas Indraprasta PGRI, Jakarta 
+Akreditasi 
+SINTA 4 
+Lokasi Perusahaan 
+Perumahan Griya Alam Sentosa, Jl. Durian V Blok I 
+15 No. 20, Cileungsi, Bogor, Jawa Barat 
+Kata Kunci 
+CRM, E-CRM, Framework of Dynamic CRM, 
+Waterfall, Website 
+2.2 
+Profil Perusahaan 
+CV Griya Alam Mulia adalah perusahaan berbentuk Commanditaire Vennootschap 
+(CV) yang bergerak di bidang manufaktur pembentukan logam (metal forming), dies, jig, nut, 
+adjuster, clamper, cam, serta pembuatan suku cadang komponen kendaraan lainnya. 
+Perusahaan berlokasi di kawasan Cileungsi, Bogor, Jawa Barat. 
+2.3 
+2.3.1 
+Konsep E-CRM 
+Framework of Dynamic CRM 
+Framework of Dynamic CRM adalah kerangka kerja Customer Relationship 
+Management (CRM) yang digunakan untuk membangun, menjaga, dan mengembangkan 
+hubungan perusahaan dengan pelanggan secara berkelanjutan. Framework ini diperkenalkan 
+oleh Yongguang Kim dan Changsu Park. 
+Tujuan utama framework ini adalah menciptakan: 
+• hubungan pelanggan yang loyal,  
+• komunikasi yang berkelanjutan,  
+• dan peningkatan nilai bisnis perusahaan.  
+Pada jurnal ini, framework digunakan untuk merancang sistem E-CRM berbasis 
+website pada CV Griya Alam Mulia. 
+2.3.2 
+Acquisition, Retention, dan Expansion 
+Framework of Dynamic CRM memiliki tiga fase utama: 
+2.3.2.1 Acquisition 
+Acquisition adalah proses mendapatkan pelanggan baru. Perusahaan berusaha 
+menarik calon pelanggan agar mengenal perusahaan dan tertarik menggunakan produk atau 
+layanan yang ditawarkan. 
+Tujuannya yakni:  
+• Menambah pelanggan baru  
+• Memperluas pasar  
+• Meningkatkan promosi Perusahaan 
+Implementasi pada jurnal:  
+Pada sistem E-CRM, fase Acquisition diterapkan melalui: 
+• Homepage  
+• Login dan Daftar akun 
+Homepage digunakan sebagai media promosi digital perusahaan agar calon pelanggan 
+dapat mengetahui profil dan layanan perusahaan. Fitur Login dan Daftar digunakan agar 
+pelanggan dapat membuat akun dan masuk ke sistem E-CRM. 
+2.3.2.2 Retention 
+Retention adalah proses mempertahankan pelanggan lama agar tetap loyal terhadap 
+perusahaan. 
+Tujuannya:  
+1. Menjaga hubungan jangka panjang 
+2. Meningkatkan kepuasan pelanggan 
+3. Membuat pelanggan tetap menggunakan layanan perusahaan 
+Implementasi Pada Jurnal 
+Fase retention diterapkan melalui: 
+• News and Article  
+• Profile 
+Fitur News and Article digunakan untuk memberikan informasi terbaru kepada 
+pelanggan. Fitur Profile digunakan untuk memperkenalkan profil perusahaan dan 
+meningkatkan kepercayaan pelanggan. 
+2.3.2.3 Expansion 
+Expansion adalah proses mengembangkan hubungan bisnis dengan pelanggan yang 
+sudah ada. 
+Tujuannya: 
+1. Meningkatkan interaksi pelanggan 
+2. Mengembangkan kerja sama bisnis 
+3. Meningkatkan kualitas layanan pelanggan 
+Implementasi pada jurnal 
+Fase Expansion diterapkan melalui: 
+• Customer Services 
+Fitur Customer Services digunakan sebagai media komunikasi antara pelanggan dan 
+perusahaan untuk: 
+• mengirim keluhan,  
+• kritik,  
+• saran,  
+• maupun pertanyaan.  
+Dengan fitur ini, hubungan pelanggan menjadi lebih interaktif dan terstruktur. 
+2.4 
+Metode Waterfall 
+Metode Waterfall adalah metode pengembangan sistem yang dilakukan secara 
+bertahap dan berurutan. Setiap tahap harus diselesaikan terlebih dahulu sebelum masuk ke 
+tahap berikutnya. Pada jurnal ini, metode Waterfall digunakan untuk membangun sistem E
+CRM berbasis website. Tahapan dari Waterfall yakni : 
+2.4.1 
+Requirment Analysis 
+Tahap pengumpulan dan analisis kebutuhan sistem. 
+Pada tahap ini dilakukan: 
+• identifikasi masalah,  
+• analisis kebutuhan pengguna,  
+• dan penentuan fitur sistem. 
+2.4.2 
+2.4.3 
+2.4.4 
+2.4.5 
+Design 
+Tahap perancangan sistem. 
+Meliputi: 
+• Data Flow Diagram (DFD)  
+• Entity Relationship Diagram (ERD)  
+• desain database  
+• desain antarmuka website 
+Implementation 
+Tahap pembuatan sistem menggunakan bahasa pemrograman. 
+Pada jurnal ini digunakan: 
+• HTML  
+• CSS  
+• JavaScript  
+• PHP  
+• MySQL 
+Testing 
+Tahap pengujian sistem untuk memastikan seluruh fitur berjalan dengan baik. 
+Pengujian dilakukan menggunakan: 
+• Blackbox Testing 
+Maintence 
+Tahap pemeliharaan sistem setelah digunakan. 
+Tujuannya: 
+• memperbaiki bug,  
+• melakukan update,  
+• menjaga performa sistem. 
+2.5 
+Blackbox Testing 
+Blackbox Testing adalah metode pengujian sistem yang dilakukan dengan melihat 
+fungsi sistem dari sisi pengguna tanpa memeriksa kode program di dalamnya. 
+Fokus pengujian: 
+• apakah input menghasilkan output yang sesuai,  
+• dan apakah fitur berjalan dengan benar.  
+Tujuannya: 
+• Memastikan fitur berjalan sesuai kebutuhan 
+• Mengetahui apakah ada error pada sistem 
+• Menguji fungsi website dari sisi pengguna 
+BAB III 
+ANALISIS SISTEM DAN PROSES BISNIS 
+3.1 
+ini: 
+3.2 
+Masalah Utama yang Teridentifikasi 
+Berdasarkan jurnal asli, terdapat tiga masalah struktural yang mendorong penelitian 
+1. Single Customer Dependence: Hanya memiliki 1 pelanggan yang konsisten 
+melakukan PO setiap bulan, menciptakan ketergantungan ekstrem yang 
+mengancam keberlangsungan operasional. 
+2. Ketiadaan Media Promosi Digital: Perusahaan tidak memiliki website resmi 
+sehingga tidak ada kanal untuk menjangkau pasar dan pelanggan baru. 
+3. Sistem Feedback yang Tidak Terstruktur: Penanganan feedback/keluhan 
+pelanggan hanya dilakukan melalui WhatsApp, email, dan sesekali fax, dengan 
+staf operator yang sangat terbatas sehingga tidak skalabel. 
+Justifikasi Modul E-CRM 
+Modul E-CRM dirancang menggunakan Framework of Dynamic CRM untuk 
+membagi kebutuhan fungsional ke dalam tiga fase relasi pelanggan. Setiap fase diterjemahkan 
+menjadi fitur website yang konkret: 
+No 
+Fitur Website 
+Fase CRM 
+1 Homepage 
+Keterangan 
+Acquisition 
+Halaman utama yang memperkenalkan CV Griya Alam Mulia 
+kepada calon pelanggan baru. 
+2 Login dan Daftar 
+Acquisition 
+Memungkinkan pengguna membuat akun dan masuk ke sistem E
+CRM. 
+3 News and Article 
+Retention 
+Distribusi konten/berita perusahaan untuk mempertahankan 
+loyalitas pelanggan lama. 
+4 Profile 
+Retention 
+Halaman profil perusahaan sebagai sarana relationship value 
+analysis. 
+5 Customer Services 
+Expansion 
+Forum/media chat interaktif untuk menerima dan menjawab 
+feedback pelanggan terdaftar. 
+3.3 
+Proses Bisnis Saat ini 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Proses bisnis pada CV Griya Alam Mulia saat ini masih belum menerapkan sistem 
+Customer Relationship Management (CRM) secara maksimal. Perusahaan belum memiliki 
+website resmi sebagai media informasi dan promosi, serta pengelolaan hubungan dengan 
+pelanggan masih dilakukan secara manual melalui media komunikasi seperti WhatsApp, email, 
+dan fax. Kondisi ini menyebabkan perusahaan kesulitan dalam menarik pelanggan baru dan 
+mengelola feedback pelanggan secara terstruktur. 
+Selain itu, CV Griya Alam Mulia hanya memiliki satu pelanggan yang secara 
+konsisten memberikan Purchase Order (PO) setiap bulan, sehingga perusahaan memiliki 
+ketergantungan tinggi terhadap satu pelanggan tetap. Hal ini dapat mengganggu 
+keberlangsungan bisnis apabila pelanggan tersebut berhenti melakukan pemesanan. Berikut 
+merupakan alur proses bisnis yang berjalan saat ini: 
+1. Pelanggan atau calon pelanggan menghubungi CV Griya Alam Mulia secara 
+langsung melalui WhatsApp, email, atau fax. 
+2. Admin/operator menerima pertanyaan, permintaan informasi, keluhan, atau 
+feedback dari pelanggan melalui media komunikasi tersebut. 
+3. Admin/operator menanggapi pesan pelanggan secara manual sesuai dengan 
+informasi yang tersedia. 
+4. Jika pelanggan membutuhkan informasi mengenai perusahaan, produk, atau 
+layanan, admin/operator memberikan penjelasan secara langsung melalui media 
+komunikasi yang digunakan. 
+5. Jika pelanggan ingin melakukan pemesanan, proses komunikasi terkait kebutuhan 
+produk atau Purchase Order (PO) dilakukan secara terpisah dan belum terintegrasi 
+dalam sistem website. 
+6. Data pelanggan, pertanyaan, keluhan, kritik, dan saran belum tersimpan secara 
+terpusat dalam sistem khusus. 
+7. Perusahaan belum memiliki media digital resmi seperti website untuk 
+menampilkan profil perusahaan, berita, artikel, maupun layanan customer service. 
+8. Proses promosi dan pencarian pelanggan baru masih terbatas karena belum 
+tersedia kanal digital yang dapat diakses calon pelanggan secara luas. 
+9. Feedback pelanggan belum dapat dikelola secara optimal karena keterbatasan 
+operator dan belum adanya sistem E-CRM yang terstruktur. 
+Sistem kerja tersebut masih dapat digunakan untuk komunikasi harian dengan 
+pelanggan, namun memiliki beberapa kelemahan seperti proses pengelolaan feedback yang 
+kurang terpusat, keterbatasan media promosi digital, sulitnya menarik pelanggan baru, serta 
+tingginya ketergantungan terhadap satu pelanggan tetap. Oleh karena itu, jurnal mengusulkan 
+perancangan sistem Electronic Customer Relationship Management (E-CRM) berbasis website 
+agar hubungan pelanggan dapat dikelola secara lebih efektif dan terstruktur. 
+3.4 
+Kelemahan Proses Bisnis 
+Berdasarkan analisis terhadap proses bisnis saat ini, terdapat beberapa kelemahan 
+utama yang perlu diperbaiki melalui rancangan sistem E-CRM. Kelemahan tersebut berkaitan 
+dengan media promosi, pengelolaan data pelanggan, proses feedback, dan risiko 
+ketergantungan pelanggan. 
+No 
+Kelemahan 
+Dampak terhadap Proses Bisnis 
+1 
+Ketergantungan pada satu pelanggan 
+tetap 
+Perusahaan hanya memiliki satu customer yang secara 
+konsisten memberikan PO setiap bulan. Jika pelanggan 
+tersebut berhenti memesan, keberlangsungan bisnis dapat 
+terganggu. 
+2 
+Belum memiliki website resmi 
+Perusahaan belum memiliki media digital resmi untuk 
+memperkenalkan profil, layanan, dan produk kepada calon 
+pelanggan baru. 
+3 
+Sistem feedback belum terpusat 
+Feedback masih dilakukan melalui WhatsApp, email, dan 
+fax sehingga pesan tersebar di beberapa media dan sulit 
+dilacak. 
+4 
+CRM belum berjalan maksimal 
+Data pelanggan, keluhan, pertanyaan, dan saran belum 
+terdokumentasi secara rapi dalam sistem khusus. 
+5 
+Sulit menarik pelanggan baru 
+Tanpa website dan kanal digital resmi, calon pelanggan sulit 
+menemukan informasi perusahaan secara mandiri. 
+6 
+Keterbatasan operator 
+Pengelolaan feedback masih bergantung pada operator dan 
+belum didukung sistem E-CRM yang terstruktur. 
+3.5 
+Business Process Reengineering (BPR) 
+Business Process Reengineering atau BPR merupakan upaya merancang ulang proses 
+bisnis agar menjadi lebih efektif, efisien, dan sesuai dengan kebutuhan perusahaan. Pada CV 
+Griya Alam Mulia, BPR dilakukan dengan mengubah proses hubungan pelanggan yang 
+sebelumnya manual dan tersebar menjadi proses digital yang terpusat melalui sistem E-CRM 
+berbasis website. 
+Tujuan BPR dalam kasus ini adalah memperbaiki proses akuisisi pelanggan, 
+penyampaian informasi perusahaan, dan pengelolaan feedback pelanggan. Perubahan proses 
+bisnis dilakukan dengan memanfaatkan fitur Homepage, Login dan Daftar, News and Article, 
+Profile, dan Customer Services. 
+Sebelum penerapan E-CRM, proses bisnis hubungan pelanggan berjalan sebagai 
+berikut: 
+1. Pelanggan menghubungi perusahaan melalui WhatsApp, email, atau fax. 
+2. Admin/operator menerima pertanyaan, keluhan, atau permintaan informasi secara 
+manual. 
+3. Admin/operator membalas pesan pelanggan satu per satu. 
+4. Jika pelanggan membutuhkan informasi perusahaan, admin memberikan 
+penjelasan secara langsung. 
+5. Jika pelanggan ingin melakukan pemesanan, komunikasi dilakukan secara 
+terpisah. 
+6. Data pelanggan dan feedback tidak tersimpan dalam satu sistem terpusat. 
+7. Perusahaan belum memiliki website resmi untuk menarik pelanggan baru. 
+8. Promosi dan penyampaian informasi perusahaan masih terbatas. 
+9. Perusahaan sulit mengembangkan hubungan pelanggan secara sistematis. 
+No 
+Proses Lama 
+Kelemahan 
+1 
+Komunikasi melalui WhatsApp, email, 
+dan fax 
+Data feedback tersebar dan sulit dilacak. 
+2 
+Tidak ada website resmi 
+Sulit menarik pelanggan baru. 
+3 
+Admin membalas pesan secara manual 
+Membutuhkan waktu dan bergantung pada operator. 
+4 
+Data pelanggan tidak terpusat 
+Sulit membuat riwayat hubungan pelanggan. 
+5 
+Hanya satu pelanggan tetap 
+Risiko bisnis tinggi. 
+6 
+Tidak ada fitur customer service digital 
+Keluhan dan saran pelanggan tidak terdokumentasi rapi. 
+4.1 
+BAB IV 
+PERANCANGAN DAN IMPLEMENTASI SISTEM 
+Proses Bisnis Baru Setelah BPR 
+ 
+ 
+ 
+ 
+ 
+Setelah dilakukan BPR, proses bisnis diarahkan menjadi sistem E-CRM berbasis 
+website. Proses baru ini mengikuti tiga fase dalam Framework of Dynamic CRM, yaitu 
+Acquisition, Retention, dan Expansion. Jurnal memetakan Homepage serta Login dan Daftar 
+ke fase Acquisition, News and Article serta Profile ke fase Retention, dan Customer Services 
+ke fase Expansion. Alur proses bisnis baru adalah sebagai berikut: 
+1. Calon pelanggan membuka website CV Griya Alam Mulia. 
+2. Calon pelanggan melihat informasi perusahaan melalui Homepage. 
+3. Calon pelanggan melakukan daftar akun atau login. 
+4. Data pelanggan masuk ke sistem dan dapat dikelola oleh admin. 
+5. Pelanggan melihat informasi perusahaan melalui fitur Profile. 
+6. Pelanggan membaca informasi terbaru melalui fitur News and Article. 
+7. Pelanggan mengirim pertanyaan, keluhan, kritik, atau saran melalui fitur Customer 
+Services. 
+8. Admin menerima dan membaca feedback pelanggan melalui sistem. 
+9. Admin membalas feedback pelanggan melalui sistem. 
+10. Data komunikasi pelanggan tersimpan lebih terstruktur. 
+11. Perusahaan dapat menggunakan website sebagai media untuk menarik pelanggan 
+baru dan menjaga hubungan dengan pelanggan lama. 
+Aspek 
+Sebelum BPR 
+Sesudah BPR 
+Media promosi 
+Belum ada website resmi. 
+Menggunakan website E-CRM. 
+Melalui 
+Akuisisi pelanggan 
+Terbatas dan manual. 
+Homepage 
+dan 
+Login/Daftar. 
+Customer 
+Pengelolaan feedback 
+WhatsApp, email, dan fax. 
+Services 
+berbasis 
+website. 
+Data pelanggan 
+Tidak terpusat. 
+Tersimpan dalam sistem. 
+Informasi perusahaan 
+Diberikan manual. 
+Ditampilkan melalui Profile dan 
+News and Article. 
+Hubungan pelanggan 
+Belum terstruktur. 
+Dikelola berdasarkan fase CRM. 
+Risiko bisnis 
+Bergantung pada satu pelanggan. 
+Ada peluang menarik pelanggan 
+baru. 
+4.2 
+Metedologi Penelitian 
+Penelitian menggunakan kombinasi dua metode yang saling melengkapi: 
+4.2.1 
+Framework of Dynamic CRM 
+Digunakan pada fase analisis kebutuhan (requirement analysis). Metode ini 
+menjelaskan serangkaian tahapan pembangunan CRM dengan output berupa relationship 
+commitment komitmen hubungan yang loyal dan menguntungkan dengan pelanggan. Tiga fase 
+utamanya adalah: 
+1. Fase Acquisition: menganalisis cara sistem menarik pelanggan baru melalui 
+relationship initiation 
+2. Fase Retention: mempertahankan pelanggan yang ada melalui relationship value 
+analysis 
+3. Fase Expansion: memperluas hubungan menuju relationship positioning dan 
+relationship commitment 
+4.2.2 
+Metode Waterfall 
+Digunakan untuk merealisasikan konsep E-CRM menjadi website yang berfungsi. 
+Terdiri dari lima tahapan berurutan: 
+1. Requirement Analysis: Menggunakan hasil Framework of Dynamic CRM 
+sebagai input analisis kebutuhan fungsional 
+2. Design: Perancangan menggunakan Data Flow Diagram (DFD) Level 1 dan 
+Entity Relationship Diagram (ERD) 
+3. Implementation: Pengkodean menggunakan HTML, CSS, JavaScript, PHP 
+dengan text editor Sublime Text 3 dan database MySQL melalui XAMPP 
+4. Testing: Pengujian Blackbox Testing terhadap seluruh fitur website 
+5. Maintenance: Pemeliharaan berkelanjutan untuk memastikan website berfungsi 
+sebagaimana mestinya 
+4.3 
+Arsitektur Data (DFD dan ERD) 
+Sistem E-CRM dimodelkan menggunakan Data Flow Diagram (DFD) Level 1 yang 
+dibagi per sistem sesuai tiga fase CRM: 
+• DFD Sistem Acquisition: menggambarkan aliran data antara Admin dan 
+Pelanggan dalam proses pendaftaran, login, dan pengelolaan data pelanggan baru 
+• DFD Sistem Retention: menggambarkan aliran data pengelolaan konten (News & 
+Article) dan informasi profil perusahaan oleh Admin kepada Pelanggan 
+• DFD Sistem Expansion: menggambarkan aliran pesan feedback dua arah antara 
+Pelanggan dan Admin melalui forum Customer Services 
+Entity Relationship Diagram (ERD) menggambarkan hubungan antar entitas 
+database. Entitas utama adalah Admin (sebagai otoritas pusat) yang memiliki relasi ke: 
+Pelanggan (mengelola data), Postingan (membuat dan mengelola), dan Forum/Pesan 
+(mengelola percakapan feedback). 
+4.4 
+Stack Teknologi 
+Front-end 
+HTML, CSS, JavaScript, membangun 
+antarmuka pengguna website E-CRM 
+Back-end 
+PHP, bahasa pemrograman sisi server untuk 
+logika bisnis dan pemrosesan data 
+Database 
+MySQL (diakses melalui XAMPP), 
+penyimpanan data relasional untuk entitas 
+Pelanggan, Admin, Postingan, dan Forum 
+IDE/Tools 
+Visual Studio Code, text editor yang 
+digunakan selama proses pengkodean 
+BAB V 
+HASIL DAN PEMBAHASAN 
+5.1 
+Hasil Pengujian Sistem 
+Pada tahap testing, dilakukan Blackbox Testing terhadap seluruh fitur website E
+CRM. Metode ini memverifikasi apakah output sistem sesuai dengan input yang diberikan 
+tanpa memeriksa detail internal kode. Berikut adalah hasil pengujian seluruh skenario 
+berdasarkan Tabel 2 jurnal asli: 
+Skenario Pengujian 
+Realisasi yang Diharapkan 
+Hasil Pengujian 
+Tampilan Homepage 
+Website 
+menampilkan halaman 
+home beserta seluruh objek di 
+dalamnya 
+Status 
+Berhasil menampilkan halaman 
+home dan seluruh objeknya 
+Login dan Pendaftaran 
+Akun 
+Website 
+menampilkan halaman 
+login/daftar; 
+Diterima 
+Diterima 
+pengguna berhasil 
+login dan buat akun 
+News and Article 
+Halaman menampilkan postingan 
+yang dibuat admin 
+Halaman login/daftar tampil; 
+pengguna berhasil login dan 
+membuat akun baru 
+Halaman news and article 
+berhasil menampilkan postingan 
+dari admin 
+Profile Perusahaan 
+Semua sub-halaman pada menu 
+Profile dapat ditampilkan 
+Diterima 
+Seluruh halaman yang ada pada 
+menu 
+profile 
+ditampilkan 
+Customer 
+Forum 
+Services 
+/ 
+Halaman customer services tampil; 
+user dapat kirim, baca, dan balas 
+pesan admin 
+berhasil 
+Diterima 
+Diterima 
+Halaman customer services 
+berhasil menjalankan fungsi 
+chat/forum secara penuh 
+Hasil: Seluruh 5 skenario pengujian dinyatakan Diterima. Website E-CRM kemudian 
+diserahkan kepada CV Griya Alam Mulia untuk dikelola dan digunakan dalam operasional 
+sehari-hari. 
+5.2 
+Analisis Kritis dan Research Gap 
+Dimensi Gap 
+Sebagai tinjauan akademis yang konstruktif, terdapat Tujuh celah kritis (research gap) 
+dan keterbatasan metodologis yang perlu disoroti. Temuan-temuan ini merupakan rekomendasi 
+pengembangan lanjutan yang tidak dibahas dalam jurnal asli: 
+Temuan / Masalah 
+Solusi Implementasi 
+ 
+Keterbatasan Pengujian Blackbox Testing hanya 
+memverifikasi output fungsional 
+(pass/fail). Tidak ada pengukuran 
+User Experience (UX), System 
+Usability Scale (SUS), maupun User 
+Acceptance Testing (UAT) terhadap 
+pengguna nyata dari segmen 
+B2B/manufaktur. 
+1. Tambahkan fase User 
+Acceptance Testing (UAT) 
+dengan 5–10 responden dari 
+segmen klien industri nyata CV 
+Griya Alam Mulia 
+2. Gunakan instrumen System 
+Usability Scale (SUS) untuk 
+mengukur skor usability secara 
+kuantitatif (target ≥ 68 = 
+acceptable) 
+3. Lakukan task-based testing: 
+minta klien menyelesaikan 
+skenario nyata (kirim 
+complaint, cek artikel, daftar 
+akun) tanpa bantuan 
+4. Identifikasi pain point dan 
+iterasi UI sebelum deployment 
+penuh 
+ 
+Tidak Ada Integrasi Transaksi Sistem E-CRM hanya mencakup 
+fungsi komunikasi dan informasi 
+(forum & berita). Tidak tersedia 
+modul pencatatan atau pelacakan 
+Purchase Order (PO) secara otomatis 
+yang dapat diintegrasikan ke dalam 
+metrik CRM kuantitatif. 
+1. Tambahkan modul manajemen 
+PO digital: klien dapat 
+mengajukan Request for 
+Quotation (RFQ) langsung 
+melalui website 
+2. Bangun dashboard analytics 
+untuk admin: frekuensi order 
+per klien, nilai transaksi, produk 
+terpopuler, tren musiman 
+3. Integrasikan notifikasi 
+otomatis: reminder klien yang 
+belum melakukan PO dalam 
+periode tertentu 
+4. Tambahkan CRM scoring: 
+segmentasi klien berdasarkan 
+nilai dan frekuensi transaksi 
+(RFM Analysis) 
+ 
+Tidak Ada Protokol Keamanan 
+Data 
+Jurnal tidak membahas mekanisme 
+perlindungan data sama sekali  tidak 
+ada enkripsi data profil pelanggan, 
+tidak ada otorisasi berlapis, dan tidak 
+ada kebijakan privasi dalam sistem. 
+Ini krusial mengingat data 
+percakapan B2B bersifat sensitif 
+secara komersial. 
+1. Implementasi HTTPS/SSL 
+Certificate untuk enkripsi 
+seluruh data in-transit antara 
+browser klien dan server 
+2. Enkripsi data sensitif di 
+database (password 
+menggunakan bcrypt/Argon2, 
+bukan plain text atau MD5) 
+3. Terapkan autentikasi dua faktor 
+(2FA) untuk akun admin yang 
+memiliki akses penuh ke semua 
+data pelanggan 
+4. Buat kebijakan retensi dan 
+privasi data yang jelas sesuai 
+regulasi (transparansi kepada 
+klien) 
+5. Lakukan security audit minimal 
+terhadap SQL injection dan 
+XSS sebelum deployment 
+ 
+Keterbatasan Jendela Data Pengumpulan data hanya 
+berlangsung 4 bulan (September
+1. Perpanjang observasi minimal 
+12 bulan pasca-implementasi 
+untuk mengukur dampak 
+ 
+Desember 2022). Durasi ini tidak 
+mencukupi untuk merekam fluktuasi 
+siklus tahunan PO, musim puncak 
+permintaan komponen kendaraan, 
+maupun dampak jangka panjang 
+implementasi E-CRM. 
+retention dan acquisition secara 
+statistik 
+2. Bandingkan jumlah klien aktif 
+sebelum vs sesudah penerapan 
+E-CRM sebagai metrik 
+keberhasilan yang nyata 
+3. Pasang web analytics (Google 
+Analytics atau Matomo) untuk 
+melacak traffic, bounce rate, 
+dan konversi pendaftaran klien 
+4. Lakukan survei kepuasan klien 
+berkala (setiap kuartal) untuk 
+mengukur perubahan persepsi 
+layanan 
+ 
+Fase Maintenance tidak dibahas 
+secara konkret 
+Waterfall memiliki 5 fase 
+(Requirement → Design → 
+Implementation → Testing → 
+Maintenance), namun jurnal hanya 
+mendefinisikan Maintenance 
+sebagai "memelihara website agar 
+berfungsi sebagaimana mestinya" 
+tanpa rencana konkret. Tidak ada 
+SLA, jadwal update, atau prosedur 
+penanganan bug pasca-deployment. 
+1. Buat SOP Maintenance: jadwal 
+backup database, update konten 
+minimum bulanan, prosedur 
+penanganan bug 
+2. Tentukan penanggung jawab 
+teknis dari pihak perusahaan 
+yang dilatih untuk mengelola 
+sistem secara mandiri 
+ 
+DFD dan ERD dijelaskan dangkal  
+tidak diinterpretasi 
+Jurnal menampilkan DFD Level 1 
+dan ERD sebagai gambar tanpa 
+menjelaskan aliran data spesifik 
+yang terjadi, entitas-entitas yang 
+berinteraksi, atau relasi antar tabel 
+database. Pembaca tidak dapat 
+memahami arsitektur sistem hanya 
+dari narasi yang tersedia. 
+1. Tambahkan narasi deskriptif per 
+diagram: "Data pelanggan 
+mengalir dari entitas X ke 
+proses Y menghasilkan output 
+Z" 
+2. Sertakan kamus data (data 
+dictionary) yang menjelaskan 
+setiap entitas dan atribut dalam 
+ERD 
+ 
+Tidak ada strategi konten untuk 
+fitur News & Article 
+Fitur News & Article (fase 
+Retention) bergantung pada 
+kemampuan admin untuk terus 
+memproduksi konten berkualitas. 
+Jurnal tidak membahas siapa yang 
+bertanggung jawab, seberapa sering 
+konten diperbarui, atau jenis konten 
+apa yang relevan untuk klien B2B 
+manufaktur. Tanpa strategi konten, 
+fitur ini akan stagnan dan kehilangan 
+nilai retention-nya. 
+1. Buat editorial calendar: minimal 
+2 postingan/bulan (update 
+produk, pencapaian sertifikasi, 
+informasi industri) 
+2. Latih penanggung jawab konten 
+internal untuk menulis posting 
+sederhana tentang kapabilitas 
+dan proyek perusahaan 
+ 
+ 
+ 
+BAB IV 
+PENUTUP 
+6.1 
+6.1.1 
+Kesimpulan 
+Konteks Masalah 
+CV Griya Alam Mulia, sebuah pabrik komponen dan suku cadang kendaraan yang 
+berlokasi di Cileungsi, Bogor, menghadapi kerentanan bisnis akibat ketergantungan ekstrem 
+pada satu klien bulanan. Perusahaan belum memiliki website resmi dan sistem manajemen 
+feedback klien hanya mengandalkan WhatsApp dan email dengan staf yang sangat terbatas. 
+6.1.2 
+Solusi yang Diterapkan 
+Dilakukan perancangan sistem Electronic Customer Relationship Management (E
+CRM) berbasis website menggunakan Framework of Dynamic CRM untuk memetakan tujuan 
+relasi (Acquisition, Retention, Expansion) yang dipadukan dengan siklus pengembangan 
+Waterfall. Antarmuka web dibangun menggunakan HTML, CSS, JavaScript, dan PHP dengan 
+basis data MySQL/XAMPP. 
+6.1.3 
+Hasil Implementasi 
+Seluruh 5 fitur website (Homepage, Login/Daftar, News & Article, Profile, Customer 
+Services) telah diimplementasikan dan lulus Blackbox Testing. Website E-CRM telah 
+diserahkan kepada perusahaan untuk digunakan sebagai kanal akuisisi pelanggan baru, 
+alternatif penerimaan feedback, dan peningkatan sistem CRM secara keseluruhan. 
+6.1.4 
+Rekomendasi Pengembangan Lanjutan 
+Berdasarkan analisis kritis, terdapat empat rekomendasi utama yang perlu 
+ditindaklanjuti: 
+1. Lakukan Usability Testing / UAT terhadap klien industri nyata untuk mengukur 
+adopsi sistem secara empiris 
+2. Integrasikan modul pencatatan dan pelacakan Purchase Order (PO) agar sistem 
+dapat menghasilkan metrik CRM yang kuantitatif 
+3. Implementasikan protokol keamanan data minimum: enkripsi SSL/HTTPS, 
+autentikasi berlapis untuk admin, dan kebijakan privasi yang jelas 
+4. Perpanjang periode observasi dan pengumpulan data minimal 12 bulan pasca
+implementasi untuk evaluasi dampak jangka panjang

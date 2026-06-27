@@ -16,8 +16,8 @@
                         <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Verifikasi Pelanggan</span>
                         <div class="text-3xl font-extrabold text-slate-800 font-heading mt-1">{{ $pendingUsersCount }}</div>
                     </div>
-                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-600 font-bold text-lg">
-                        👤
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-600">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
                     </div>
                 </div>
 
@@ -27,8 +27,8 @@
                         <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Review RFQ Baru</span>
                         <div class="text-3xl font-extrabold text-[#004B87] font-heading mt-1">{{ $pendingRfqsCount }}</div>
                     </div>
-                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-[#004B87] font-bold text-lg">
-                        📄
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center text-[#004B87]">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                     </div>
                 </div>
 
@@ -38,8 +38,8 @@
                         <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Pesanan Aktif</span>
                         <div class="text-3xl font-extrabold text-green-700 font-heading mt-1">{{ $activeOrdersCount }}</div>
                     </div>
-                    <div class="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center text-green-700 font-bold text-lg">
-                        ⚙️
+                    <div class="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center text-green-700">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                     </div>
                 </div>
 
@@ -49,8 +49,8 @@
                         <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Tiket Komplain Aktif</span>
                         <div class="text-3xl font-extrabold text-red-600 font-heading mt-1">{{ $openTicketsCount }}</div>
                     </div>
-                    <div class="w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center text-red-600 font-bold text-lg">
-                        ⚠️
+                    <div class="w-12 h-12 rounded-xl bg-red-500/10 flex items-center justify-center text-red-600">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                     </div>
                 </div>
             </div>
@@ -64,10 +64,10 @@
                 </div>
                 <div class="relative z-10 flex flex-wrap gap-3">
                     <a href="{{ route('admin.tenders') }}" class="inline-flex items-center px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-xl transition">
-                        🛠️ Kelola Tender Bahan Baku
+                        Kelola Tender Bahan Baku
                     </a>
                     <a href="{{ route('admin.articles') }}" class="inline-flex items-center px-4 py-2.5 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-xs font-bold rounded-xl transition">
-                        📝 Tulis Artikel & Berita
+                        Tulis Artikel & Berita
                     </a>
                 </div>
             </div>

@@ -78,6 +78,11 @@ Route::middleware('auth')->group(function () {
     // ADMIN ROUTES
     // ==========================================
     Route::middleware('role:admin')->group(function () {
+        // Redirect /admin to /dashboard
+        Route::get('/admin', function () {
+            return redirect()->route('dashboard');
+        });
+
         // User Verification
         Route::get('/admin/users', [AdminUserController::class, 'index'])->name('admin.users');
         Route::patch('/admin/users/{id}/verify', [AdminUserController::class, 'verify'])->name('admin.users.verify');

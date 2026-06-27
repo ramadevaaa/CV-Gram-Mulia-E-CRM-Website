@@ -53,11 +53,15 @@
                                     <td class="p-4">
                                         @if($order->payment_status === 'paid_off')
                                             <span class="inline-flex items-center px-2 py-0.5 rounded bg-green-100 text-green-800 text-[10px] font-semibold border border-green-200">
-                                                Lunas
+                                                Lunas / PO Disetujui
                                             </span>
                                         @elseif($order->payment_status === 'down_payment')
                                             <span class="inline-flex items-center px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-semibold border border-amber-200">
                                                 DP / Review
+                                            </span>
+                                        @elseif($order->po_document_path && $order->payment_status === 'unpaid')
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-semibold border border-blue-200 animate-pulse">
+                                                PO Menunggu Verifikasi
                                             </span>
                                         @else
                                             <span class="inline-flex items-center px-2 py-0.5 rounded bg-red-100 text-red-800 text-[10px] font-semibold border border-red-200">

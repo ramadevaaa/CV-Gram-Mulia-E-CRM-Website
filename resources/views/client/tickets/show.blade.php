@@ -4,8 +4,9 @@
             <h2 class="font-semibold text-xl text-slate-800 leading-tight">
                 Tiket Keluhan #TCK-{{ $ticket->id }}
             </h2>
-            <a href="{{ route('client.tickets') }}" class="text-xs text-slate-500 hover:text-slate-700 font-bold">
-                ← Kembali ke Daftar Komplain
+            <a href="{{ route('client.tickets') }}" class="text-xs text-slate-500 hover:text-slate-700 font-bold inline-flex items-center gap-1">
+                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                Kembali ke Daftar Komplain
             </a>
         </div>
     </x-slot>
@@ -103,7 +104,7 @@
                             <img src="{{ asset('storage/' . $ticket->attachment_proof_path) }}" alt="Bukti cacat produk" class="w-full h-auto object-cover">
                         </div>
                         <a href="{{ asset('storage/' . $ticket->attachment_proof_path) }}" target="_blank" class="block text-center text-xs font-bold text-[#004B87] hover:underline">
-                            🔍 Perbesar Gambar
+                            Perbesar Gambar
                         </a>
                     @else
                         <div class="text-center py-6 text-slate-400 text-xs">

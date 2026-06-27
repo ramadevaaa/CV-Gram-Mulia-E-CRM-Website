@@ -26,7 +26,10 @@
                 </div>
             </a>
             <div class="flex items-center gap-4">
-                <a href="{{ route('news') }}" class="text-slate-600 hover:text-[#004B87] text-sm font-semibold transition">← Kembali ke Berita</a>
+                <a href="{{ route('news') }}" class="text-slate-600 hover:text-[#004B87] text-sm font-semibold transition inline-flex items-center gap-1">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                    Kembali ke Berita
+                </a>
             </div>
         </div>
     </header>

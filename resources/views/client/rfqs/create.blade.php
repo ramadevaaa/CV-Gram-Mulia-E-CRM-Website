@@ -27,7 +27,8 @@
                 <!-- Desired Delivery Date -->
                 <div class="bg-white border rounded-2xl shadow-sm p-6 space-y-4">
                     <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
-                        <span>📅</span> Tanggal Pengiriman & Pengiriman
+                        <svg class="h-4 w-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        Tanggal Pengiriman & Pengiriman
                     </h3>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div>
@@ -36,7 +37,7 @@
                             <p class="text-[10px] text-slate-400 mt-1">Standar pengerjaan presisi membutuhkan waktu minimal 3-5 hari kerja.</p>
                         </div>
                         <div class="bg-slate-50 p-4 rounded-xl flex items-center gap-3">
-                            <span class="text-2xl">🚛</span>
+                            <svg class="h-6 w-6 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
                             <div>
                                 <h4 class="font-bold text-xs text-slate-700">Flat Shipping Rates</h4>
                                 <p class="text-[10px] text-slate-500 mt-0.5">Pengiriman menggunakan ekspedisi rekanan pabrik bergaransi aman dengan asuransi penuh untuk menjamin presisi dies Anda.</p>
@@ -59,8 +60,9 @@
                         <div class="bg-white border rounded-2xl shadow-sm p-6 relative space-y-4 transition hover:border-blue-200">
                             <!-- Remove Button -->
                             <div class="absolute top-4 right-4" x-show="items.length > 1">
-                                <button type="button" @click="removeItem(index)" class="text-red-500 hover:text-red-700 text-xs font-bold">
-                                    Hapus 🗑️
+                                <button type="button" @click="removeItem(index)" class="text-red-500 hover:text-red-700 text-xs font-bold flex items-center gap-1">
+                                    <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                                    Hapus
                                 </button>
                             </div>
 

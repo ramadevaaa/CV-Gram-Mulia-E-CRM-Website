@@ -43,12 +43,12 @@ class OrderController extends Controller
         $order->update([
             'po_internal_number' => $request->po_internal_number,
             'po_document_path' => $filePath,
-            // Jika user B2B mengunggah PO, kami anggap pembayaran tervalidasi menggunakan Net 30
-            'payment_status' => 'paid_off', // Dianggap tervalidasi PO
+            // Saat PO diunggah oleh klien B2B, status pembayaran tetap unpaid / menunggu verifikasi admin
+            'payment_status' => 'unpaid',
         ]);
 
         return redirect()->route('client.orders.show', $order->id)
-            ->with('success', 'Dokumen Purchase Order (PO) resmi berhasil diunggah. Tim produksi kami akan segera memulai pembuatan molding.');
+            ->with('success', 'Dokumen Purchase Order (PO) resmi berhasil diunggah. Menunggu verifikasi admin untuk memproses pesanan dan memulai pengerjaan.');
     }
 
     public function uploadPaymentProof(Request $request, $id)
@@ -60,15 +60,21 @@ class OrderController extends Controller
         $user = Auth::user();
         $order = Order::where('user_id', $user->id)->findOrFail($id);
 
-        // Upload bukti transfer
-        $filePath = $request->file('payment_proof')->store('orders/payments', 'public');
+        $isPelunasan = ($order->payment_status === 'down_payment');
 
+        // Gunakan nama file unik dengan prefix dp_ atau pelunasan_ untuk membedakan di UI
+        $filename = ($isPelunasan ? 'pelunasan_' : 'dp_') . time() . '_' . $request->file('payment_proof')->getClientOriginalName();
+        $filePath = $request->file('payment_proof')->storeAs('orders/payments', $filename, 'public');
+
+        // Update database: biarkan status pembayaran tetap untuk diverifikasi manual oleh Admin
         $order->update([
             'payment_proof_path' => $filePath,
-            'payment_status' => 'down_payment', // Set status menjadi DP / Menunggu Verifikasi Admin
         ]);
 
-        return redirect()->route('client.orders.show', $order->id)
-            ->with('success', 'Bukti pembayaran transfer bank berhasil diunggah. Kami akan memverifikasi pembayaran Anda dalam waktu 1x24 jam.');
+        $message = $isPelunasan 
+            ? 'Bukti transfer pelunasan berhasil diunggah. Tim keuangan kami akan memverifikasi pelunasan Anda segera.' 
+            : 'Bukti pembayaran transfer bank berhasil diunggah. Kami akan memverifikasi pembayaran Anda dalam waktu 1x24 jam.';
+
+        return redirect()->route('client.orders.show', $order->id)->with('success', $message);
     }
 }

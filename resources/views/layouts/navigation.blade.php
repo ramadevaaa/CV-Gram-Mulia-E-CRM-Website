@@ -44,7 +44,7 @@
                         </x-nav-link>
                     @else
                         <x-nav-link :href="route('client.rfqs.create')" :active="request()->routeIs('client.rfqs.create')">
-                            <span class="text-[#004B87] font-bold">★ {{ __('Mulai RFQ Baru') }}</span>
+                            <span class="text-[#004B87] font-bold">{{ __('Mulai RFQ Baru') }}</span>
                         </x-nav-link>
                         <x-nav-link :href="route('client.rfqs')" :active="request()->routeIs('client.rfqs')">
                             {{ __('RFQ Saya') }}

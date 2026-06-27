@@ -5,7 +5,8 @@
                 RFQ #RFQ-{{ $rfq->id }} Detail
             </h2>
             <a href="{{ route('client.rfqs') }}" class="text-xs text-slate-500 hover:text-slate-700 font-bold flex items-center gap-1">
-                ← Kembali ke Daftar RFQ
+                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                Kembali ke Daftar RFQ
             </a>
         </div>
     </x-slot>
@@ -28,7 +29,7 @@
             @if($rfq->status === 'pending_review')
                 <div class="bg-amber-50 border-l-4 border-amber-500 p-6 rounded-r-xl shadow-sm space-y-2">
                     <div class="flex items-center gap-2">
-                        <span class="text-xl">⏳</span>
+                        <svg class="h-5 w-5 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         <h4 class="font-bold text-amber-800 text-sm">Menunggu Tinjauan Teknis Pabrik</h4>
                     </div>
                     <p class="text-xs text-amber-700 leading-relaxed">
@@ -39,7 +40,7 @@
                 <div class="bg-blue-50 border border-blue-200 p-6 rounded-2xl shadow-sm space-y-4">
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-2">
-                            <span class="text-xl">🎉</span>
+                            <svg class="h-5 w-5 text-blue-700" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                             <h4 class="font-bold text-blue-900 text-sm">Surat Penawaran Resmi (Quotation) Tersedia!</h4>
                         </div>
                         <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-bold uppercase border border-blue-200">READY</span>
@@ -50,7 +51,7 @@
                     <div class="pt-2 flex flex-wrap gap-3">
                         <!-- PDF Download Link -->
                         <a href="{{ route('client.rfqs.pdf', $rfq->id) }}" class="inline-flex items-center px-4 py-2.5 bg-[#004B87] hover:bg-blue-600 text-white text-xs font-bold rounded-xl transition shadow">
-                            📥 Unduh Surat Penawaran (PDF)
+                            Unduh Surat Penawaran (PDF)
                         </a>
 
                         <!-- Accept / Convert to Order Form -->
@@ -77,7 +78,7 @@
             @elseif($rfq->status === 'approved')
                 <div class="bg-green-50 border-l-4 border-green-500 p-6 rounded-r-xl shadow-sm space-y-2">
                     <div class="flex items-center gap-2">
-                        <span class="text-xl">✅</span>
+                        <svg class="h-5 w-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         <h4 class="font-bold text-green-800 text-sm">Penawaran Telah Disetujui</h4>
                     </div>
                     <p class="text-xs text-green-700 leading-relaxed">
@@ -85,14 +86,14 @@
                     </p>
                     <div class="pt-1">
                         <a href="{{ route('client.orders') }}" class="inline-flex items-center px-4 py-2 bg-green-700 hover:bg-green-600 text-white text-xs font-bold rounded-xl transition">
-                            Lihat Pesanan & PO Saya →
+                            Lihat Pesanan & PO Saya
                         </a>
                     </div>
                 </div>
             @else
                 <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-xl shadow-sm">
                     <div class="flex items-center gap-2">
-                        <span class="text-xl">❌</span>
+                        <svg class="h-5 w-5 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         <h4 class="font-bold text-red-800 text-sm">Penawaran Ditolak</h4>
                     </div>
                     <p class="text-xs text-red-700 mt-1 leading-relaxed">
@@ -147,7 +148,7 @@
                                     <span class="text-slate-400 text-[10px] block uppercase font-semibold">Berkas Gambar Teknis</span>
                                     @if($item->design_file_path)
                                         <a href="{{ asset('storage/' . $item->design_file_path) }}" target="_blank" class="font-bold text-[#004B87] hover:underline flex items-center gap-1">
-                                            📎 Unduh Berkas
+                                            Unduh Berkas
                                         </a>
                                     @else
                                         <span class="font-semibold text-red-500">Tidak ada</span>

@@ -49,11 +49,21 @@ class DashboardController extends Controller
         $myRfqsCount = Rfq::where('user_id', $user->id)->count();
         $myOrdersCount = Order::where('user_id', $user->id)->count();
         $myTicketsCount = ComplaintTicket::where('user_id', $user->id)->count();
+        $completedOrdersCount = Order::where('user_id', $user->id)->where('production_status', 'completed')->count();
 
         $rfqs = Rfq::with('items')->where('user_id', $user->id)->latest()->get();
         $orders = Order::with('rfq')->where('user_id', $user->id)->latest()->get();
         $tickets = ComplaintTicket::where('user_id', $user->id)->latest()->get();
 
-        return view('dashboard.client', compact('myRfqsCount', 'myOrdersCount', 'myTicketsCount', 'rfqs', 'orders', 'tickets'));
+        // CRM: Latest active ticket with last message for chat widget
+        $latestTicket = ComplaintTicket::with(['messages' => function ($q) {
+            $q->latest()->limit(1);
+        }, 'messages.sender'])
+            ->where('user_id', $user->id)
+            ->whereIn('status', ['open', 'in_progress'])
+            ->latest()
+            ->first();
+
+        return view('dashboard.client', compact('myRfqsCount', 'myOrdersCount', 'myTicketsCount', 'completedOrdersCount', 'rfqs', 'orders', 'tickets', 'latestTicket'));
     }
 }

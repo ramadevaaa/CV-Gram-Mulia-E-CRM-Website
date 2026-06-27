@@ -5,7 +5,8 @@
                 Kelola Tiket #TCK-{{ $ticket->id }}
             </h2>
             <a href="{{ route('admin.tickets') }}" class="text-xs text-slate-500 hover:text-slate-700 font-bold">
-                ← Kembali ke Daftar Komplain
+                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                Kembali ke Daftar Komplain
             </a>
         </div>
     </x-slot>
@@ -35,7 +36,7 @@
                             @csrf
                             @method('PATCH')
                             <button type="submit" class="px-3 py-1.5 bg-green-700 hover:bg-green-600 text-white text-[10px] font-bold rounded-lg transition uppercase">
-                                ✓ Tandai Selesai (Resolve)
+                                Tandai Selesai (Resolve)
                             </button>
                         </form>
                     @endif
@@ -117,7 +118,7 @@
                             <img src="{{ asset('storage/' . $ticket->attachment_proof_path) }}" alt="Bukti cacat produk" class="w-full h-auto object-cover">
                         </div>
                         <a href="{{ asset('storage/' . $ticket->attachment_proof_path) }}" target="_blank" class="block text-center text-xs font-bold text-[#004B87] hover:underline">
-                            🔍 Perbesar Gambar
+                            Perbesar Gambar
                         </a>
                     @else
                         <div class="text-center py-6 text-slate-400 text-xs">

@@ -18,8 +18,9 @@
             <h2 class="font-semibold text-xl text-slate-800 leading-tight">
                 Lacak Pesanan #ORD-{{ $order->id }}
             </h2>
-            <a href="{{ route('client.orders') }}" class="text-xs text-slate-500 hover:text-slate-700 font-bold">
-                ← Kembali ke Daftar Pesanan
+            <a href="{{ route('client.orders') }}" class="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-slate-700 font-bold">
+                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                Kembali ke Daftar Pesanan
             </a>
         </div>
     </x-slot>
@@ -45,7 +46,7 @@
                     <!-- Step 1 -->
                     <div class="flex flex-col items-center space-y-2 text-center w-1/5">
                         <div class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold transition {{ $activeStep >= 1 ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20' : 'bg-slate-200 text-slate-500' }}">
-                            @if($activeStep > 1) ✓ @else 1 @endif
+                            @if($activeStep > 1) <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg> @else 1 @endif
                         </div>
                         <span class="text-[10px] font-bold {{ $activeStep >= 1 ? 'text-blue-600' : 'text-slate-400' }}">Validasi PO</span>
                     </div>
@@ -53,7 +54,7 @@
                     <!-- Step 2 -->
                     <div class="flex flex-col items-center space-y-2 text-center w-1/5">
                         <div class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold transition {{ $activeStep >= 2 ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20' : 'bg-slate-200 text-slate-500' }} {{ $activeStep == 2 ? 'ring-4 ring-blue-100 animate-pulse' : '' }}">
-                            @if($activeStep > 2) ✓ @else 2 @endif
+                            @if($activeStep > 2) <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg> @else 2 @endif
                         </div>
                         <span class="text-[10px] font-bold {{ $activeStep >= 2 ? 'text-blue-600' : 'text-slate-400' }}">Molding</span>
                     </div>
@@ -61,7 +62,7 @@
                     <!-- Step 3 -->
                     <div class="flex flex-col items-center space-y-2 text-center w-1/5">
                         <div class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold transition {{ $activeStep >= 3 ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20' : 'bg-slate-200 text-slate-500' }} {{ $activeStep == 3 ? 'ring-4 ring-blue-100 animate-pulse' : '' }}">
-                            @if($activeStep > 3) ✓ @else 3 @endif
+                            @if($activeStep > 3) <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg> @else 3 @endif
                         </div>
                         <span class="text-[10px] font-bold {{ $activeStep >= 3 ? 'text-blue-600' : 'text-slate-400' }}">Produksi</span>
                     </div>
@@ -69,7 +70,7 @@
                     <!-- Step 4 -->
                     <div class="flex flex-col items-center space-y-2 text-center w-1/5">
                         <div class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold transition {{ $activeStep >= 4 ? 'bg-blue-600 text-white shadow-lg shadow-blue-500/20' : 'bg-slate-200 text-slate-500' }} {{ $activeStep == 4 ? 'ring-4 ring-blue-100 animate-pulse' : '' }}">
-                            @if($activeStep > 4) ✓ @else 4 @endif
+                            @if($activeStep > 4) <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg> @else 4 @endif
                         </div>
                         <span class="text-[10px] font-bold {{ $activeStep >= 4 ? 'text-blue-600' : 'text-slate-400' }}">QC Inspeksi</span>
                     </div>
@@ -77,7 +78,7 @@
                     <!-- Step 5 -->
                     <div class="flex flex-col items-center space-y-2 text-center w-1/5">
                         <div class="w-10 h-10 rounded-full flex items-center justify-center text-xs font-bold transition {{ $activeStep >= 5 ? 'bg-green-600 text-white shadow-lg shadow-green-500/20' : 'bg-slate-200 text-slate-500' }}">
-                            @if($activeStep > 5) ✓ @else 5 @endif
+                            @if($activeStep > 5) <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg> @else 5 @endif
                         </div>
                         <span class="text-[10px] font-bold {{ $activeStep >= 5 ? 'text-green-600' : 'text-slate-400' }}">Selesai / Kirim</span>
                     </div>
@@ -111,11 +112,11 @@
                 <div class="bg-white border rounded-2xl shadow-sm p-6 space-y-4 md:col-span-2">
                     <h3 class="font-bold text-slate-800 text-sm">Pembayaran & Administrasi</h3>
                     
-                    @if(Auth::user()->user_type === 'perusahaan')
+                    @if(Auth::user()->user_type === 'perusahaan' && $order->term_of_payment === 'net30')
                         <!-- B2B: PO Upload -->
                         @if(!$order->po_document_path)
                             <div class="bg-blue-50/50 p-4 rounded-xl border border-blue-100 space-y-3">
-                                <h4 class="font-bold text-xs text-blue-900">📄 Wajib: Unggah Purchase Order (PO) Resmi</h4>
+                                <h4 class="font-bold text-xs text-blue-900">Wajib: Unggah Purchase Order (PO) Resmi</h4>
                                 <p class="text-[10px] text-blue-700">Sebagai akun perusahaan berstatus terverifikasi, Anda dapat melakukan pembayaran mundur dengan mengunggah lembar PO perusahaan Anda.</p>
                                 
                                 <form action="{{ route('client.orders.upload-po', $order->id) }}" method="POST" enctype="multipart/form-data" class="space-y-3">
@@ -134,19 +135,83 @@
                                 </form>
                             </div>
                         @else
-                            <div class="bg-green-50 p-4 rounded-xl border border-green-100 space-y-2 text-xs">
-                                <h4 class="font-bold text-green-900">PO Resmi Berhasil Diunggah</h4>
-                                <p class="text-[10px] text-green-700">Nomor PO: <strong>{{ $order->po_internal_number }}</strong></p>
-                                <a href="{{ asset('storage/' . $order->po_document_path) }}" target="_blank" class="inline-flex items-center text-xs font-bold text-[#004B87] hover:underline">
-                                    📎 Lihat Dokumen PO
-                                </a>
-                            </div>
+                            @if($order->payment_status === 'paid_off')
+                                <div class="bg-green-50 p-4 rounded-xl border border-green-100 space-y-2 text-xs">
+                                    <h4 class="font-bold text-green-900">PO Resmi Terverifikasi & Disetujui</h4>
+                                    <p class="text-[10px] text-green-700">Nomor PO: <strong>{{ $order->po_internal_number }}</strong>. Transaksi B2B Anda telah dikonfirmasi dan disetujui untuk diproduksi dengan jangka waktu pembayaran (Term of Payment) yang disepakati.</p>
+                                    <a href="{{ asset('storage/' . $order->po_document_path) }}" target="_blank" class="inline-flex items-center text-xs font-bold text-[#004B87] hover:underline">
+                                        Lihat Dokumen PO
+                                    </a>
+                                </div>
+                            @elseif($order->payment_status === 'down_payment')
+                                @if(in_array($order->production_status, ['quality_control', 'shipped', 'completed']))
+                                    @if($order->payment_proof_path && Str::contains($order->payment_proof_path, 'pelunasan_'))
+                                        <div class="bg-amber-50 p-4 rounded-xl border border-amber-200 space-y-2 text-xs">
+                                            <h4 class="font-bold text-amber-900">Bukti Transfer Pelunasan Menunggu Verifikasi</h4>
+                                            <p class="text-[10px] text-amber-700">Bukti transfer pelunasan perusahaan Anda sedang diverifikasi oleh admin keuangan pabrik.</p>
+                                            <a href="{{ asset('storage/' . $order->payment_proof_path) }}" target="_blank" class="inline-flex items-center text-xs font-bold text-slate-700 hover:underline">
+                                                Lihat Bukti Transfer Pelunasan Anda
+                                            </a>
+                                            <div class="pt-2 border-t text-[10px]">
+                                                <a href="{{ asset('storage/' . $order->po_document_path) }}" target="_blank" class="inline-flex items-center font-bold text-[#004B87] hover:underline">
+                                                    Lihat Lembar PO Perusahaan
+                                                </a>
+                                            </div>
+                                        </div>
+                                    @else
+                                        <div class="bg-amber-50/50 p-4 rounded-xl border border-amber-100 space-y-3 text-xs">
+                                            <h4 class="font-bold text-amber-955">Wajib: Pelunasan Sisa Pembayaran (50%)</h4>
+                                            <p class="text-[10px] text-amber-700 leading-relaxed">
+                                                Purchase Order (PO) Anda telah diverifikasi oleh admin. Karena pengerjaan komponen Anda telah mendekati selesai / masuk tahap Quality Control, silakan lakukan pelunasan sisa kontrak sebesar <strong>Rp {{ number_format($order->rfq->grand_total_price * 0.5) }}</strong> (50% dari total kontrak) ke rekening bank pabrik:<br>
+                                                <strong>Bank Mandiri: 133-00-1234567-8</strong> a/n <strong>CV Griya Alam Mulia</strong>
+                                            </p>
+                                            
+                                            <form action="{{ route('client.orders.upload-payment', $order->id) }}" method="POST" enctype="multipart/form-data" class="space-y-3">
+                                                @csrf
+                                                <div>
+                                                    <label class="block text-[10px] font-semibold text-slate-500 uppercase">Unggah Bukti Transfer Pelunasan (JPG/PNG)</label>
+                                                    <input type="file" name="payment_proof" required class="mt-1 block w-full text-xs text-slate-500 file:mr-4 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-[10px] file:font-semibold file:bg-blue-50 file:text-[#004B87] hover:file:bg-blue-100">
+                                                </div>
+                                                <button type="submit" class="w-full py-2 bg-[#004B87] hover:bg-blue-600 text-white font-bold rounded-xl text-xs transition">
+                                                    Kirim Bukti Pelunasan
+                                                </button>
+                                            </form>
+                                            <div class="pt-2 border-t text-[10px] text-slate-500 flex flex-col gap-1">
+                                                <a href="{{ asset('storage/' . $order->po_document_path) }}" target="_blank" class="inline-flex items-center font-bold text-[#004B87] hover:underline">
+                                                    Lihat Lembar PO Perusahaan
+                                                </a>
+                                            </div>
+                                        </div>
+                                    @endif
+                                @else
+                                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-100 space-y-2 text-xs">
+                                        <h4 class="font-bold text-blue-900">PO Resmi & DP Terverifikasi</h4>
+                                        <p class="text-[10px] text-blue-700">Nomor PO: <strong>{{ $order->po_internal_number }}</strong>. PO dan Pembayaran DP Anda telah disetujui. Komponen saat ini sedang diproduksi di lantai pabrik.</p>
+                                        <a href="{{ asset('storage/' . $order->po_document_path) }}" target="_blank" class="inline-flex items-center text-xs font-bold text-[#004B87] hover:underline">
+                                            Lihat Dokumen PO
+                                        </a>
+                                    </div>
+                                @endif
+                            @else
+                                <div class="bg-amber-50 p-4 rounded-xl border border-amber-200 space-y-2 text-xs">
+                                    <h4 class="font-bold text-amber-900">PO Berhasil Diunggah (Menunggu Verifikasi Admin)</h4>
+                                    <p class="text-[10px] text-amber-700">Nomor PO: <strong>{{ $order->po_internal_number }}</strong>. Dokumen Purchase Order Anda sedang ditinjau oleh pihak administrasi pabrik untuk validasi sebelum proses cetakan molding dimulai.</p>
+                                    <a href="{{ asset('storage/' . $order->po_document_path) }}" target="_blank" class="inline-flex items-center text-xs font-bold text-slate-700 hover:underline">
+                                        Lihat Dokumen PO
+                                    </a>
+                                </div>
+                            @endif
                         @endif
                     @else
                         <!-- B2C: Payment Proof Upload -->
                         @if($order->payment_status === 'unpaid' && !$order->payment_proof_path)
+                            @if(Auth::user()->user_type === 'perusahaan')
+                                <div class="bg-red-50 border border-red-200 p-4 rounded-xl text-red-700 text-[10px] leading-relaxed mb-3">
+                                    Pemberitahuan B2B: Akun Perusahaan Anda belum diverifikasi oleh Admin. Anda tidak dapat menggunakan opsi pembayaran Purchase Order (PO / Net 30) untuk pesanan ini dan wajib melakukan pembayaran tunai via Transfer Bank.
+                                </div>
+                            @endif
                             <div class="bg-amber-50/50 p-4 rounded-xl border border-amber-100 space-y-3 text-xs">
-                                <h4 class="font-bold text-amber-900">💳 Instruksi Pembayaran Transfer Bank</h4>
+                                <h4 class="font-bold text-amber-900">Instruksi Pembayaran Transfer Bank</h4>
                                 <p class="text-[10px] text-amber-700 leading-relaxed">
                                     Silakan lakukan pembayaran Down Payment (DP) minimal 50% atau Pelunasan sebesar <strong>Rp {{ number_format($order->rfq->grand_total_price) }}</strong> ke rekening pabrik:<br>
                                     <strong>Bank Mandiri: 133-00-1234567-8</strong> a/n <strong>CV Griya Alam Mulia</strong>
@@ -155,26 +220,78 @@
                                 <form action="{{ route('client.orders.upload-payment', $order->id) }}" method="POST" enctype="multipart/form-data" class="space-y-3">
                                     @csrf
                                     <div>
-                                        <label class="block text-[10px] font-semibold text-slate-500 uppercase">Unggah Bukti Transfer (JPG/PNG)</label>
+                                        <label class="block text-[10px] font-semibold text-slate-500 uppercase">Unggah Bukti Transfer DP (JPG/PNG)</label>
                                         <input type="file" name="payment_proof" required class="mt-1 block w-full text-xs text-slate-500 file:mr-4 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-[10px] file:font-semibold file:bg-blue-50 file:text-[#004B87] hover:file:bg-blue-100">
                                     </div>
                                     <button type="submit" class="w-full py-2 bg-[#004B87] hover:bg-blue-600 text-white font-bold rounded-xl text-xs transition">
-                                        Kirim Bukti Pembayaran
+                                        Kirim Bukti Pembayaran 
                                     </button>
                                 </form>
                             </div>
-                        @elseif($order->payment_status === 'down_payment')
-                            <div class="bg-blue-50 p-4 rounded-xl border border-blue-100 space-y-1 text-xs">
-                                <h4 class="font-bold text-blue-900">Bukti Pembayaran Diunggah</h4>
-                                <p class="text-[10px] text-blue-700">Bukti transfer Anda telah diterima dan sedang diverifikasi oleh bagian keuangan pabrik.</p>
-                                <a href="{{ asset('storage/' . $order->payment_proof_path) }}" target="_blank" class="inline-flex items-center text-xs font-bold text-[#004B87] hover:underline">
-                                    📎 Lihat Bukti Pembayaran
+                        @elseif($order->payment_status === 'unpaid' && $order->payment_proof_path)
+                            <!-- DP Uploaded, Waiting Admin Verification -->
+                            <div class="bg-amber-50 p-4 rounded-xl border border-amber-200 space-y-2 text-xs">
+                                <h4 class="font-bold text-amber-900">Bukti Transfer DP Menunggu Verifikasi</h4>
+                                <p class="text-[10px] text-amber-700">Bukti transfer uang muka (DP) Anda sedang diverifikasi oleh admin pabrik sebelum produksi dimulai.</p>
+                                <a href="{{ asset('storage/' . $order->payment_proof_path) }}" target="_blank" class="inline-flex items-center text-xs font-bold text-slate-700 hover:underline">
+                                    Lihat Bukti Transfer DP Anda
                                 </a>
                             </div>
+                        @elseif($order->payment_status === 'down_payment')
+                            @if(in_array($order->production_status, ['quality_control', 'shipped', 'completed']))
+                                @if(Str::contains($order->payment_proof_path, 'pelunasan_'))
+                                    <!-- Pelunasan Uploaded, Waiting Admin Verification -->
+                                    <div class="bg-amber-50 p-4 rounded-xl border border-amber-200 space-y-2 text-xs">
+                                        <h4 class="font-bold text-amber-900">Bukti Transfer Pelunasan Menunggu Verifikasi</h4>
+                                        <p class="text-[10px] text-amber-700">Bukti transfer pelunasan Anda sedang diverifikasi oleh admin keuangan pabrik.</p>
+                                        <a href="{{ asset('storage/' . $order->payment_proof_path) }}" target="_blank" class="inline-flex items-center text-xs font-bold text-slate-700 hover:underline">
+                                            Lihat Bukti Transfer Pelunasan Anda
+                                        </a>
+                                    </div>
+                                @else
+                                    <!-- Show Pelunasan Upload Form -->
+                                    <div class="bg-amber-50/50 p-4 rounded-xl border border-amber-100 space-y-3 text-xs">
+                                        <h4 class="font-bold text-amber-955">Wajib: Pelunasan Sisa Pembayaran (50%)</h4>
+                                        <p class="text-[10px] text-amber-700 leading-relaxed">
+                                            Uang Muka (DP) minimal Anda telah terverifikasi. Karena pengerjaan komponen Anda telah mendekati selesai / masuk tahap Quality Control, silakan lakukan pelunasan sisa kontrak sebesar <strong>Rp {{ number_format($order->rfq->grand_total_price * 0.5) }}</strong> (50% dari total kontrak) ke rekening bank pabrik:<br>
+                                            <strong>Bank Mandiri: 133-00-1234567-8</strong> a/n <strong>CV Griya Alam Mulia</strong>
+                                        </p>
+                                        
+                                        <form action="{{ route('client.orders.upload-payment', $order->id) }}" method="POST" enctype="multipart/form-data" class="space-y-3">
+                                            @csrf
+                                            <div>
+                                                <label class="block text-[10px] font-semibold text-slate-500 uppercase">Unggah Bukti Transfer Pelunasan (JPG/PNG)</label>
+                                                <input type="file" name="payment_proof" required class="mt-1 block w-full text-xs text-slate-500 file:mr-4 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-[10px] file:font-semibold file:bg-blue-50 file:text-[#004B87] hover:file:bg-blue-100">
+                                            </div>
+                                            <button type="submit" class="w-full py-2 bg-[#004B87] hover:bg-blue-600 text-white font-bold rounded-xl text-xs transition">
+                                                Kirim Bukti Pelunasan
+                                            </button>
+                                        </form>
+                                        <div class="pt-2 border-t text-[10px] text-slate-500">
+                                            <a href="{{ asset('storage/' . $order->payment_proof_path) }}" target="_blank" class="inline-flex items-center font-bold text-[#004B87] hover:underline">
+                                                Lihat Bukti Pembayaran Sebelumnya (DP)
+                                            </a>
+                                        </div>
+                                    </div>
+                                @endif
+                            @else
+                                <div class="bg-blue-50 p-4 rounded-xl border border-blue-100 space-y-1 text-xs">
+                                    <h4 class="font-bold text-blue-900">Uang Muka (DP) Terverifikasi</h4>
+                                    <p class="text-[10px] text-blue-700">Bukti transfer DP Anda telah diterima & disetujui. Komponen saat ini sedang dikerjakan di lantai produksi pabrik.</p>
+                                    <a href="{{ asset('storage/' . $order->payment_proof_path) }}" target="_blank" class="inline-flex items-center text-xs font-bold text-[#004B87] hover:underline">
+                                        Lihat Bukti Transfer DP
+                                    </a>
+                                </div>
+                            @endif
                         @else
-                            <div class="bg-green-50 p-4 rounded-xl border border-green-100 space-y-1 text-xs">
-                                <h4 class="font-bold text-green-900">Pembayaran Terverifikasi</h4>
+                            <div class="bg-green-50 p-4 rounded-xl border border-green-100 space-y-1 text-xs text-green-900">
+                                <h4 class="font-bold">Pembayaran Terverifikasi (Lunas)</h4>
                                 <p class="text-[10px] text-green-700">Pesanan telah lunas. Selamat memantau proses produksi.</p>
+                                @if($order->payment_proof_path)
+                                    <a href="{{ asset('storage/' . $order->payment_proof_path) }}" target="_blank" class="inline-flex items-center text-xs font-bold text-green-800 hover:underline mt-1">
+                                        Lihat Bukti Transfer Pelunasan
+                                    </a>
+                                @endif
                             </div>
                         @endif
                     @endif
@@ -225,17 +342,29 @@
                     </div>
 
                     <!-- E-CRM Ticket portal card -->
-                    <div class="bg-red-50 border border-red-200 rounded-2xl p-6 shadow-sm space-y-3">
-                        <h4 class="font-bold text-red-900 text-xs flex items-center gap-1">
-                            <span>⚠️</span> E-CRM Layanan Purnajual
-                        </h4>
-                        <p class="text-[10px] text-red-700 leading-relaxed">
-                            Apakah komponen yang Anda terima mengalami cacat geometri, tidak presisi, atau retak? Silakan ajukan komplain terikat nomor pesanan ini untuk mendapatkan layanan garansi pengerjaan ulang.
-                        </p>
-                        <a href="{{ route('client.tickets.create', ['order_id' => $order->id]) }}" class="block w-full text-center py-2 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl text-[10px] transition uppercase tracking-wider">
-                            Ajukan Komplain Cacat
-                        </a>
-                    </div>
+                    @if(in_array($order->production_status, ['shipped', 'completed']))
+                        <div class="bg-red-50 border border-red-200 rounded-2xl p-6 shadow-sm space-y-3">
+                            <h4 class="font-bold text-red-900 text-xs flex items-center gap-1">
+                                E-CRM Layanan Purnajual
+                            </h4>
+                            <p class="text-[10px] text-red-700 leading-relaxed">
+                                Apakah komponen yang Anda terima mengalami cacat geometri, tidak presisi, atau retak? Silakan ajukan komplain terikat nomor pesanan ini untuk mendapatkan layanan garansi pengerjaan ulang.
+                            </p>
+                            <a href="{{ route('client.tickets.create', ['order_id' => $order->id]) }}" class="block w-full text-center py-2 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl text-[10px] transition uppercase tracking-wider">
+                                Ajukan Komplain Cacat
+                            </a>
+                        </div>
+                    @else
+                        <!-- Pending arrival info card -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-sm space-y-2">
+                            <h4 class="font-bold text-slate-700 text-xs flex items-center gap-1">
+                                Garansi Purnajual
+                            </h4>
+                            <p class="text-[10px] text-slate-500 leading-relaxed">
+                                Formulir garansi dan klaim pengerjaan ulang akan diaktifkan secara otomatis setelah komponen Anda selesai diproduksi dan diserahkan ke kurir pengiriman.
+                            </p>
+                        </div>
+                    @endif
                 </div>
 
             </div>

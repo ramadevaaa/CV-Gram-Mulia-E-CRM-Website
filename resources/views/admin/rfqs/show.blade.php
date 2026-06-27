@@ -5,7 +5,8 @@
                 Review RFQ #RFQ-{{ $rfq->id }}
             </h2>
             <a href="{{ route('admin.rfqs') }}" class="text-xs text-slate-500 hover:text-slate-700 font-bold">
-                ← Kembali ke Daftar RFQ
+                <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+                Kembali ke Daftar RFQ
             </a>
         </div>
     </x-slot>
@@ -45,7 +46,7 @@
                 <!-- Component Specifications -->
                 <div class="bg-white border rounded-2xl shadow-sm overflow-hidden">
                     <div class="p-6 border-b bg-slate-50 font-bold text-slate-800 text-sm">
-                        ⚙️ Review Komponen & Input Harga Fabrikasi
+                        Review Komponen & Input Harga Fabrikasi
                     </div>
 
                     <div class="divide-y">
@@ -83,7 +84,7 @@
                                         <span class="text-slate-400 text-[10px] block uppercase font-semibold">Gambar CAD / PDF</span>
                                         @if($item->design_file_path)
                                             <a href="{{ asset('storage/' . $item->design_file_path) }}" target="_blank" class="font-bold text-[#004B87] hover:underline flex items-center gap-1">
-                                                📎 Unduh CAD File
+                                                Unduh CAD File
                                             </a>
                                         @else
                                             <span class="font-semibold text-red-500">Tidak Terlampir</span>
@@ -109,7 +110,7 @@
                                             <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                                 <span class="text-slate-400 text-xs">Rp</span>
                                             </div>
-                                            <input type="number" name="items[{{ $index }}][price_per_pcs]" required min="0" value="{{ $item->price_per_pcs }}" class="block w-full pl-8 rounded-xl border-slate-200 text-sm font-bold text-slate-800 focus:ring-blue-500 focus:border-blue-500">
+                                            <input type="number" name="items[{{ $index }}][price_per_pcs]" required min="0" value="{{ $item->price_per_pcs }}" {{ $rfq->status !== 'pending_review' ? 'disabled' : '' }} class="block w-full pl-8 rounded-xl border-slate-200 text-sm font-bold text-slate-800 focus:ring-blue-500 focus:border-blue-500 bg-slate-50 disabled:opacity-75">
                                         </div>
                                     </div>
                                 </div>
@@ -130,7 +131,7 @@
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                     <span class="text-slate-400 text-xs">Rp</span>
                                 </div>
-                                <input type="number" name="setup_molding_fee" required min="0" value="{{ $rfq->setup_molding_fee }}" class="block w-full pl-8 rounded-xl border-slate-200 text-sm font-bold text-slate-800 focus:ring-blue-500 focus:border-blue-500">
+                                <input type="number" name="setup_molding_fee" required min="0" value="{{ $rfq->setup_molding_fee }}" {{ $rfq->status !== 'pending_review' ? 'disabled' : '' }} class="block w-full pl-8 rounded-xl border-slate-200 text-sm font-bold text-slate-800 focus:ring-blue-500 focus:border-blue-500 bg-slate-50 disabled:opacity-75">
                             </div>
                             <p class="text-[10px] text-slate-400 mt-1">Biaya satu kali pemrograman mesin CNC atau pembuatan molding injeksi.</p>
                         </div>
@@ -142,7 +143,7 @@
                                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                     <span class="text-slate-400 text-xs">Rp</span>
                                 </div>
-                                <input type="number" name="shipping_fee" required min="0" value="{{ $rfq->shipping_fee }}" class="block w-full pl-8 rounded-xl border-slate-200 text-sm font-bold text-slate-800 focus:ring-blue-500 focus:border-blue-500">
+                                <input type="number" name="shipping_fee" required min="0" value="{{ $rfq->shipping_fee }}" {{ $rfq->status !== 'pending_review' ? 'disabled' : '' }} class="block w-full pl-8 rounded-xl border-slate-200 text-sm font-bold text-slate-800 focus:ring-blue-500 focus:border-blue-500 bg-slate-50 disabled:opacity-75">
                             </div>
                             <p class="text-[10px] text-slate-400 mt-1">Biaya pengiriman kargo logam aman rekanan.</p>
                         </div>
@@ -150,15 +151,29 @@
                 </div>
 
                 <!-- Action Bar -->
-                <div class="flex items-center justify-between bg-slate-50 p-6 rounded-2xl border">
-                    <div>
-                        <h4 class="font-bold text-slate-700 text-xs uppercase">Aksi Finalisasi</h4>
-                        <p class="text-[10px] text-slate-400 mt-0.5">Setelah dikirim, status RFQ klien akan menjadi 'Quotation Ready' dan dokumen penawaran PDF akan otomatis digenerate.</p>
+                @if($rfq->status === 'pending_review')
+                    <div class="flex items-center justify-between bg-slate-50 p-6 rounded-2xl border">
+                        <div>
+                            <h4 class="font-bold text-slate-700 text-xs uppercase">Aksi Finalisasi</h4>
+                            <p class="text-[10px] text-slate-400 mt-0.5">Setelah dikirim, status RFQ klien akan menjadi 'Quotation Ready' dan dokumen penawaran PDF akan otomatis digenerate.</p>
+                        </div>
+                        <button type="submit" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-xs transition uppercase tracking-wider">
+                            Kirim Penawaran (Quotation)
+                        </button>
                     </div>
-                    <button type="submit" class="px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-xs transition uppercase tracking-wider">
-                        Kirim Penawaran (Quotation)
-                    </button>
-                </div>
+                @else
+                    <div class="flex items-center justify-between bg-slate-50 p-6 rounded-2xl border">
+                        <div>
+                            <h4 class="font-bold text-slate-700 text-xs uppercase">RFQ Telah Difinalisasi</h4>
+                            <p class="text-[10px] text-slate-400 mt-0.5 font-semibold text-blue-800">
+                                Penawaran harga resmi telah terkirim ke klien. Status RFQ saat ini: <span class="capitalize px-2 py-0.5 rounded bg-blue-100 border border-blue-200 text-blue-800 text-[10px] font-bold">{{ str_replace('_', ' ', $rfq->status) }}</span>
+                            </p>
+                        </div>
+                        <div class="px-4 py-2 bg-slate-200 text-slate-500 font-bold rounded-xl text-xs uppercase">
+                            Selesai & Terkirim
+                        </div>
+                    </div>
+                @endif
             </form>
 
         </div>

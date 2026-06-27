@@ -33,6 +33,10 @@ class SupplierTenderController extends Controller
 
         $tender = SupplierTender::findOrFail($request->tender_id);
 
+        if (Auth::user()->verification_status !== 'verified') {
+            return redirect()->back()->with('error', 'Akun supplier Anda belum diverifikasi oleh Admin. Anda tidak dapat mengajukan penawaran.');
+        }
+
         if ($tender->status !== 'open') {
             return redirect()->back()->with('error', 'Tender ini sudah ditutup atau tidak menerima penawaran lagi.');
         }

@@ -23,8 +23,18 @@ class ComplaintController extends Controller
         $user = Auth::user();
         $orderId = $request->query('order_id');
         
-        // Hanya dapat mengeluhkan order milik sendiri
-        $orders = Order::where('user_id', $user->id)->get();
+        // Hanya dapat mengeluhkan order milik sendiri yang sudah dikirim atau selesai
+        $orders = Order::where('user_id', $user->id)
+            ->whereIn('production_status', ['shipped', 'completed'])
+            ->get();
+
+        if ($orderId) {
+            $selectedOrder = Order::where('user_id', $user->id)->find($orderId);
+            if ($selectedOrder && !in_array($selectedOrder->production_status, ['shipped', 'completed'])) {
+                return redirect()->route('client.orders.show', $orderId)
+                    ->with('error', 'Anda belum dapat mengajukan komplain untuk pesanan ini karena barang belum dikirim.');
+            }
+        }
         
         return view('client.tickets.create', compact('orders', 'orderId'));
     }
@@ -40,8 +50,10 @@ class ComplaintController extends Controller
 
         $user = Auth::user();
         
-        // Verifikasi bahwa order milik user
-        $order = Order::where('user_id', $user->id)->findOrFail($request->order_id);
+        // Verifikasi bahwa order milik user dan sudah dikirim/selesai
+        $order = Order::where('user_id', $user->id)
+            ->whereIn('production_status', ['shipped', 'completed'])
+            ->findOrFail($request->order_id);
 
         $filePath = null;
         if ($request->hasFile('attachment_proof')) {

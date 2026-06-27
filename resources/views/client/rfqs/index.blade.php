@@ -100,7 +100,7 @@
                             @empty
                                 <tr>
                                     <td colspan="7" class="text-center py-12 text-slate-400 space-y-2">
-                                        <div class="text-2xl">📄</div>
+                                        <div class="flex justify-center"><svg class="h-8 w-8 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
                                         <div class="text-sm font-semibold">Belum Ada Pengajuan RFQ</div>
                                         <div class="text-xs max-w-xs mx-auto">Mulai unggah gambar CAD/PDF komponen Anda untuk mendapatkan penawaran harga instan dari tim kami.</div>
                                     </td>

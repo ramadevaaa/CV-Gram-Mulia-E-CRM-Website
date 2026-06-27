@@ -23,15 +23,7 @@ class DatabaseSeeder extends Seeder
             'verification_status' => 'verified',
         ]);
 
-        User::create([
-            'name' => 'Superadmin CRM',
-            'email' => 'superadmin@griyaalammulia.test',
-            'password' => Hash::make('password'),
-            'user_type' => 'admin',
-            'phone_number' => '081234567891',
-            'address' => 'Kantor Pusat Cileungsi',
-            'verification_status' => 'verified',
-        ]);
+
 
         User::create([
             'name' => 'Made Rama Devananda',
@@ -68,6 +60,33 @@ class DatabaseSeeder extends Seeder
             'verification_status' => 'verified',
         ]);
 
+        // Unverified Corporate Account (B2B Pending) for testing Cash/Transfer flow
+        User::create([
+            'name' => 'B2B Pending Test',
+            'email' => 'b2b_pending@sinarpresisi.test',
+            'password' => Hash::make('password'),
+            'user_type' => 'perusahaan',
+            'phone_number' => '081223344550',
+            'address' => 'Kawasan Industri GIIC, Deltamas',
+            'company_name' => 'PT Presisi Logam Pending',
+            'company_npwp' => '01.234.567.8-999.000',
+            'company_position' => 'Purchasing Staff',
+            'verification_status' => 'pending',
+        ]);
+
+        // Unverified Supplier Account (Supplier Pending) for testing bidding block flow
+        User::create([
+            'name' => 'Supplier Pending Test',
+            'email' => 'supplier_pending@metal.test',
+            'password' => Hash::make('password'),
+            'user_type' => 'supplier',
+            'phone_number' => '087766554499',
+            'address' => 'MM2100, Cibitung',
+            'company_name' => 'CV Material Logam Pending',
+            'supplier_material_type' => 'Tembaga, Kuningan',
+            'verification_status' => 'pending',
+        ]);
+
         // 2. Seed Articles
         Article::create([
             'title' => 'Peningkatan Kapasitas Produksi Metal Forming Terbaru',
@@ -83,6 +102,11 @@ class DatabaseSeeder extends Seeder
             'category' => 'Article',
             'content' => 'Dalam industri manufaktur logam, dies dan mold memegang peranan krusial untuk menghasilkan produk massal yang konsisten. Toleransi ukuran sekecil 0.1 mm pun dapat berdampak pada kegagalan perakitan komponen. Artikel ini membahas bagaimana teknik stamping presisi membantu meminimalkan cacat produk pada suku cadang otomotif.',
             'is_published' => true,
+        ]);
+
+        // 3. Call additional seeders
+        $this->call([
+            RecentChangesSeeder::class,
         ]);
     }
 }

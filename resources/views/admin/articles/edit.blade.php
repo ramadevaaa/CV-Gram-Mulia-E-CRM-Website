@@ -15,13 +15,24 @@
         <div class="max-w-2xl mx-auto sm:px-6 lg:px-8">
 
             <div class="bg-white border rounded-2xl shadow-sm p-6">
-                <form action="{{ route('admin.articles.update', $article->id) }}" method="POST" class="space-y-4">
+                <form action="{{ route('admin.articles.update', $article->id) }}" method="POST" enctype="multipart/form-data" class="space-y-4">
                     @csrf
                     @method('PATCH')
 
                     <div>
                         <label class="block text-xs font-semibold text-slate-500 uppercase">Judul Artikel / Pengumuman</label>
                         <input type="text" name="title" required value="{{ $article->title }}" class="mt-1 block w-full rounded-xl border-slate-200 text-sm focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-500 uppercase">Gambar Cover</label>
+                        @if($article->image_path)
+                            <div class="mt-2 mb-2">
+                                <img src="{{ Storage::url($article->image_path) }}" alt="Cover" class="h-32 w-auto rounded-lg object-cover">
+                            </div>
+                        @endif
+                        <input type="file" name="image" accept="image/*" class="mt-1 block w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                        <p class="text-[10px] text-slate-500 mt-1">Biarkan kosong jika tidak ingin mengubah gambar.</p>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
